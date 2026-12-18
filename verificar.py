@@ -31,7 +31,10 @@ for p in posts:
     pre, info, body = s.split("---\n", 2)
     assert not pre and "layout: boletim" in info.splitlines()
     assert all(re.search("^" + k + ': ".+"$', info, re.M) for k in ("title", "periodo", "intro"))
-    items = re.split(r"^## ", body, flags=re.M)[1:]
+    assert re.findall(r"^## (.+)$", body, re.M) == ["Resumo executivo", "O que há de novo"], p.name
+    summary, details = body.split("## O que há de novo", 1)
+    assert summary.split("## Resumo executivo", 1)[1].strip() and details.strip()
+    items = re.split(r"^### ", details, flags=re.M)[1:]
     assert len(items) <= 8
     for item in items:
         assert re.search(r"\*\*(Agir|Testar|Acompanhar)\*\*", item), item[:45]

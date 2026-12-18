@@ -25,9 +25,15 @@ h1{font:normal clamp(2.2rem,5.1vw,4.6rem)/1.04 var(--serif);letter-spacing:-.045
 .news{font-size:1.08rem;line-height:1.72}
 h2{font:600 clamp(1.5rem,2.45vw,2.02rem)/1.2 var(--serif);letter-spacing:-.025em;text-wrap:balance}
 .news h2{padding:30px 0 0;margin:32px 0 0;border-top:1px solid var(--line)}
+.news h3{font:600 clamp(1.36rem,2.2vw,1.82rem)/1.23 var(--serif);letter-spacing:-.022em;margin:32px 0 0;padding-top:28px;border-top:1px solid var(--line);text-wrap:balance}
+.news h2+h3{margin-top:22px;padding:0;border:0}
+.news ol{padding-left:1.65rem;margin:20px 0 14px}
+.news ol li{padding-left:7px;margin-bottom:16px}
+.news li::marker{font-weight:700;color:var(--green)}
+.news h2{scroll-margin-top:1rem}
 .news h2:first-child{border-top:0;padding:0;margin:0}
 .news p{margin:14px 0}
-.news h2+p{font-size:.91rem;color:var(--muted)}.news h2+p strong{color:var(--green);background:#e2f1ec;padding:3px 9px;border-radius:4px}
+.news h3+p{font-size:.91rem;color:var(--muted)}.news h3+p strong{color:var(--green);background:#e2f1ec;padding:3px 9px;border-radius:4px}
 .news a,aside a,td:first-child a,.meta a,.back{font-weight:650}
 .news a{font-size:.94rem}.news hr{margin:35px 0 20px;border:none;border-top:1px solid var(--line)}
 .news em{color:var(--muted);font-size:.94rem}

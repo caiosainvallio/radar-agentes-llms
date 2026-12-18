@@ -12,7 +12,7 @@ O arquivo [de fontes](_data/fontes.csv) reúne os endereços, o papel editorial 
 
 ## Publicação
 
-Uma edição corresponde a um único arquivo UTF-8 em `_posts/AAAA-MM-DD-radar.md`. A data no nome corresponde à publicação. O front matter usa `layout: boletim`, `title`, `periodo` e `intro`. Os textos são originais, sem HTML. Cada item traz subtítulo, classificação, data, efeito prático e link HTTPS direto. A [edição piloto](_posts/2026-12-18-radar.md) exemplifica a estrutura.
+Uma edição corresponde a um único arquivo UTF-8 em `_posts/AAAA-MM-DD-radar.md`. A data no nome corresponde à publicação. O front matter usa `layout: boletim`, `title`, `periodo` e `intro`. Os textos são originais, sem HTML. Abra com `## Resumo executivo` e até três oportunidades práticas para o ambiente de desenvolvimento, os agentes em produção e a engenharia de software com skills. Use `## O que há de novo` para as notícias, inclusive inovações fora das ferramentas habituais. Cada item traz subtítulo `###`, classificação, data, efeito prático e link HTTPS direto. A [edição piloto](_posts/2026-12-18-radar.md) exemplifica a estrutura.
 
 A capa, o arquivo e o feed são gerados a partir dos posts. O endereço permanente segue `/radar-agentes-llms/edicoes/AAAA-MM-DD/`. Quando uma fonte muda, atualize o CSV e confira o filtro em Fontes.
 

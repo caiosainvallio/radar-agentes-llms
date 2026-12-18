@@ -1,0 +1,36 @@
+---
+layout: default
+title: Catálogo de fontes
+permalink: /fontes/
+secao: fontes
+---
+<section class="headline"><div class="eyebrow">Pesquisa e verificação</div><h1>Catálogo de fontes</h1>
+<p class="intro">{{ site.data.fontes | size }} referências em português e inglês. A seleção combina 28 fontes semanais, quatro grupos de 15 em rodízio e 46 referências de consulta.</p>
+<div class="meta"><span>Curadoria de 18/12/2026</span><a href="https://raw.githubusercontent.com/caiosainvallio/radar-agentes-llms/main/_data/fontes.csv">Abrir catálogo em CSV ↗</a></div></section>
+<details><summary>Como interpretar a seleção</summary>
+<p><b>Primária.</b> O mantenedor ou pesquisador documenta o próprio lançamento ou estudo. Ganhos de desempenho dependem das condições do teste.</p>
+<p><b>Análise.</b> Um profissional ou equipe examina uma prática. Vale conferir o método, as limitações e possíveis interesses comerciais.</p>
+<p><b>Descoberta.</b> Fóruns, canais e listas apontam caminhos. Procure o anúncio oficial, o estudo ou uma reprodução antes de tomar uma decisão.</p>
+<p>A frequência indica o plano de consulta. Os grupos A, B, C e D se alternam a cada semana. A amostra é um exemplo da pesquisa inicial. Datas sem ano correspondem a 2026. Para vídeos, a triagem incluiu títulos, descrições e metadados públicos.</p>
+</details>
+<div class="filters">
+<label>Buscar nas fontes<input id="q" type="search" placeholder="MCP, MLX, memória…"></label>
+<label>Grupo<select id="ciclo"><option value="">Todos</option><option value="F">Núcleo semanal</option><option value="A">A · Agentes e código</option><option value="B">B · RAG e busca</option><option value="C">C · Avaliação e LLMOps</option><option value="D">D · Inferência local</option><option value="R">Referências</option></select></label>
+{% assign fields = 'tema,formato,papel,idioma' | split: ',' %}
+{% for name in fields %}<label>{{ name | capitalize }}<select id="{{ name }}"><option value="">Todos</option>
+{% assign valores = site.data.fontes | map: name | uniq | sort %}{% for valor in valores %}<option value="{{ valor | escape }}">{{ valor | escape }}</option>{% endfor %}
+</select></label>{% endfor %}
+<button id="clear" type="button">Limpar</button>
+</div>
+<p id="count" aria-live="polite">{{ site.data.fontes | size }} fontes</p>
+<table aria-label="Fontes técnicas"><thead><tr><th>Fonte e formato</th><th>Tema e grupo</th><th>O que observar</th><th>Amostra ou assunto</th></tr></thead>
+<tbody>{% for x in site.data.fontes %}
+<tr data-ciclo="{{ x.ciclo }}" data-tema="{{ x.tema | escape }}" data-formato="{{ x.formato | escape }}" data-papel="{{ x.papel | escape }}" data-idioma="{{ x.idioma | escape }}">
+<td><a href="{{ x.url | escape }}" target="_blank" rel="noopener noreferrer">{{ x.fonte | escape }}</a><small>{{ x.formato | escape }} · {{ x.idioma }} · {{ x.papel }}</small></td>
+<td>{{ x.tema | escape }}<small>{{ x.grupo | escape }}</small></td>
+<td>{{ x.o_que_observar | escape }}</td>
+<td>{% if x.url_da_amostra_quando_distinta and x.url_da_amostra_quando_distinta != empty %}<a href="{{ x.url_da_amostra_quando_distinta | escape }}" target="_blank" rel="noopener noreferrer">{{ x.amostra_observada | escape }}</a>{% else %}{{ x.amostra_observada | escape }}{% endif %}</td>
+</tr>{% endfor %}</tbody></table>
+<p id="empty" hidden>Nenhuma fonte encontrada. Limpe os filtros e tente outra busca.</p>
+<a class="back" href="#conteudo">Voltar ao início ↑</a>
+<script src="{{ '/filtros.js' | relative_url }}" defer></script>

@@ -1,0 +1,10 @@
+---
+layout: default
+title: Arquivo de edições
+permalink: /arquivo/
+secao: arquivo
+---
+<section class="headline"><div class="eyebrow">Histórico</div><h1>Arquivo de edições</h1><p class="intro">Boletins em ordem de publicação, com os links originais e as ressalvas de cada análise.</p></section>
+<div class="archive">{% for item in site.posts %}
+<article><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%d/%m/%Y" }}</time><div><h2><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h2><p>{{ item.intro | escape }}</p></div></article>
+{% endfor %}</div>

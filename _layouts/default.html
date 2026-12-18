@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+<meta name="description" content="{{ page.intro | default: site.description | escape }}">
+<link rel="stylesheet" href="{{ '/estilo.css' | relative_url }}">
+<link rel="alternate" type="application/atom+xml" title="Edições do Radar" href="{{ '/feed.xml' | absolute_url }}">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header><div class="wrap top">
+<a href="{{ '/' | relative_url }}" class="brand" aria-label="Radar de agentes e LLMs, início"><svg width="43" height="43" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="#8edde0" stroke-width="1.4"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="5"/></g><path d="M24 24L39 9" stroke="#ffc477" stroke-width="2.7"/><circle cx="15" cy="14" r="3.4" fill="#ffc477"/></svg><span>Radar <i>de agentes e LLMs</i></span></a>
+<nav aria-label="Principal"><a {% if page.secao == 'capa' %}aria-current="page"{% endif %} href="{{ '/' | relative_url }}">Última edição</a><a {% if page.secao == 'arquivo' %}aria-current="page"{% endif %} href="{{ '/arquivo/' | relative_url }}">Arquivo</a><a {% if page.secao == 'fontes' %}aria-current="page"{% endif %} href="{{ '/fontes/' | relative_url }}">Fontes</a></nav>
+</div></header>
+<main class="wrap" id="conteudo">{{ content }}</main>
+<footer><div class="wrap bottom"><span>Radar de agentes e LLMs · Boletim semanal em português</span><span><a href="{{ '/feed.xml' | relative_url }}">Feed Atom</a> &nbsp; · &nbsp; <a href="https://github.com/caiosainvallio/radar-agentes-llms">GitHub</a></span></div></footer>
+</body></html>

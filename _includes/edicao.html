@@ -1,0 +1,17 @@
+<section class="headline">
+<div class="eyebrow">{{ include.post.periodo | escape }} &nbsp; / &nbsp; {{ include.post.rotulo | default: "Boletim semanal" | escape }}</div>
+<h1>{{ include.post.title | escape }}</h1>
+<p class="intro">{{ include.post.intro | escape }}</p>
+<div class="meta"><span>Publicado em <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: "%d/%m/%Y" }}</time></span><a href="{{ include.post.url | relative_url }}">Link desta edição ↗</a></div>
+</section>
+<div class="layout">
+<article class="news">{{ include.corpo }}</article>
+<aside>
+<section><div class="eyebrow">Guia de leitura</div><dl>
+<dt>Agir</dt><dd>Uma mudança exige revisão, como uma migração com prazo.</dd>
+<dt>Testar</dt><dd>Há uma hipótese que vale medir em um cenário controlado.</dd>
+<dt>Acompanhar</dt><dd>A evidência ainda é limitada ou o recurso está em prévia.</dd>
+</dl></section>
+<section class="guide"><div class="eyebrow">Catálogo técnico</div><p>Consulte as {{ site.data.fontes | size }} fontes por tema, idioma e tipo de evidência.</p><a href="{{ '/fontes/' | relative_url }}">Explorar fontes →</a></section>
+<section><div class="eyebrow">Edições</div>{% for item in site.posts limit:4 %}<a class="other" href="{{ item.url | relative_url }}"><small>{{ item.date | date: "%d/%m/%Y" }}</small>{{ item.title | escape }}</a>{% endfor %}<a href="{{ '/arquivo/' | relative_url }}">Ver o arquivo →</a></section>
+</aside></div>

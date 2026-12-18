@@ -1,0 +1,19 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="pt-BR">
+<title>{{ site.title | xml_escape }}</title>
+<link href="{{ '/' | absolute_url }}"/>
+<link href="{{ '/feed.xml' | absolute_url }}" rel="self"/>
+<id>{{ '/' | absolute_url }}</id>
+<updated>{{ site.posts.first.date | date_to_xmlschema }}</updated>
+<author><name>Radar de agentes e LLMs</name></author>
+{% for item in site.posts limit:24 %}
+<entry><title>{{ item.title | xml_escape }}</title>
+<link href="{{ item.url | absolute_url }}"/><id>{{ item.url | absolute_url }}</id>
+<updated>{{ item.date | date_to_xmlschema }}</updated>
+<summary>{{ item.intro | xml_escape }}</summary>
+<content type="html">{{ item.content | xml_escape }}</content>
+</entry>{% endfor %}
+</feed>

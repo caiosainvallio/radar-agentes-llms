@@ -1,0 +1,11 @@
+title: Radar de agentes e LLMs
+description: Boletim semanal em português sobre engenharia de agentes, RAG, avaliação e inferência local.
+url: "https://caiosainvallio.github.io"
+baseurl: "/radar-agentes-llms"
+lang: pt-BR
+timezone: America/Sao_Paulo
+permalink: /edicoes/:year-:month-:day/
+markdown: kramdown
+exclude:
+  - README.md
+  - verificar.py

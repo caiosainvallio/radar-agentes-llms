@@ -1,0 +1,7 @@
+---
+layout: default
+title: Última edição
+secao: capa
+---
+{% assign atual = site.posts.first %}
+{% if atual %}{% include edicao.html post=atual corpo=atual.content %}{% else %}<h1>Radar de agentes e LLMs</h1><p>A primeira edição será publicada aqui.</p>{% endif %}
